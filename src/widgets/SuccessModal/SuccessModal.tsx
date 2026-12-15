@@ -1,4 +1,5 @@
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+import { Image } from 'expo-image';
 import { useShallow } from 'zustand/react/shallow';
 import { useGameStore } from '@/entities/game';
 import { useTranslation } from '@/shared/i18n';
@@ -42,7 +43,7 @@ export const SuccessModal = () => {
           source={gifSource}
           accessibilityLabel={t.successModal.gifAlt}
           style={styles.image}
-          resizeMode="contain"
+          contentFit="contain"
         />
       </View>
     </Modal>
