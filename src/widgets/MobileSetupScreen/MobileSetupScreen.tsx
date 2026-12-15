@@ -70,7 +70,6 @@ const BlinkingText = ({ isBlinking, style, children }: BlinkingTextProps) => {
 
 export const MobileSetupScreen = ({ onGameStart }: MobileSetupScreenProps) => {
   const insets = useSafeAreaInsets();
-  const message = useGameStore((s) => s.message);
   const startGame = useGameStore((s) => s.startGame);
   const { t } = useTranslation();
   const [isSetupEnabled, setIsSetupEnabled] = useState(false);
@@ -188,7 +187,6 @@ export const MobileSetupScreen = ({ onGameStart }: MobileSetupScreenProps) => {
           </View>
 
           <View style={styles.startSection}>
-            {message ? <Text style={styles.errorText}>{message}</Text> : null}
             <Button
               variant="mobile-start"
               isBlinking={isReadyToStart}
@@ -314,10 +312,6 @@ const styles = StyleSheet.create({
     paddingLeft: 28,
     gap: 10,
     marginTop: 8,
-  },
-  errorText: {
-    color: colors.danger,
-    fontSize: 15,
   },
   catWrapper: {
     position: 'absolute',
