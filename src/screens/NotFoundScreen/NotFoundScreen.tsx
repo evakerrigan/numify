@@ -1,14 +1,20 @@
-import { Link } from 'expo-router';
+import { router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
+import { useTranslation } from '@/shared/i18n';
+import { colors, spacing } from '@/shared/styles';
+import { Button } from '@/shared/ui';
 
 export const NotFoundScreen = () => {
+  const { t } = useTranslation();
+
   return (
     <View style={styles.container}>
-      <Text style={styles.code}>404</Text>
-      <Text style={styles.title}>Страница не найдена</Text>
-      <Link href="/" style={styles.link}>
-        На главную
-      </Link>
+      <Text style={styles.title}>404</Text>
+      <Text style={styles.subtitle}>{t.notFound.subtitle}</Text>
+      <Text style={styles.description}>{t.notFound.description}</Text>
+      <Button variant="primary" onPress={() => router.replace('/')}>
+        {t.notFound.backHome}
+      </Button>
     </View>
   );
 };
@@ -16,25 +22,28 @@ export const NotFoundScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f9f9fa',
+    backgroundColor: colors.mainBg,
     alignItems: 'center',
     justifyContent: 'center',
-    padding: 16,
-  },
-  code: {
-    fontSize: 48,
-    fontWeight: '700',
-    color: '#5e676f',
-    marginBottom: 8,
+    padding: spacing.lg,
   },
   title: {
-    fontSize: 20,
-    fontWeight: '600',
-    color: '#5e676f',
-    marginBottom: 12,
+    fontSize: 56,
+    fontWeight: '700',
+    color: colors.text,
+    marginBottom: spacing.sm,
   },
-  link: {
-    fontSize: 16,
-    color: '#6cade5',
+  subtitle: {
+    fontSize: 22,
+    fontWeight: '600',
+    color: colors.text,
+    marginBottom: spacing.sm,
+    textAlign: 'center',
+  },
+  description: {
+    fontSize: 15,
+    color: colors.textLight,
+    textAlign: 'center',
+    marginBottom: spacing.lg,
   },
 });
