@@ -4,12 +4,12 @@ import {
   Pressable,
   StyleSheet,
   Text,
-  useAnimatedValue,
   type PressableProps,
   type StyleProp,
   type TextStyle,
   type ViewStyle,
 } from 'react-native';
+import { useAnimatedValue } from '@/shared/lib/useAnimatedValue';
 import { colors, radii, typography } from '@/shared/styles';
 
 type ButtonVariant = 'primary' | 'start' | 'mobile-start';

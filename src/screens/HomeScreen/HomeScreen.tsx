@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import { Animated, StyleSheet, Text, View, useAnimatedValue } from 'react-native';
+import { Animated, StyleSheet, Text, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useShallow } from 'zustand/react/shallow';
 import { useGameStore } from '@/entities/game';
 import { useTranslation } from '@/shared/i18n';
+import { useAnimatedValue } from '@/shared/lib/useAnimatedValue';
 import { colors } from '@/shared/styles';
 import { Footer } from '@/widgets/Footer';
 import { GameArea } from '@/widgets/GameArea';

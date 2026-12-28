@@ -5,12 +5,12 @@ import {
   StyleSheet,
   Text,
   View,
-  useAnimatedValue,
   useWindowDimensions,
 } from 'react-native';
 import { useShallow } from 'zustand/react/shallow';
 import { useGameStore } from '@/entities/game';
 import { CheckIcon, CloseIcon } from '@/shared/assets/icons';
+import { useAnimatedValue } from '@/shared/lib/useAnimatedValue';
 import { colors, radii, shadows } from '@/shared/styles';
 import { OPERATION_MAP } from '@/shared/types';
 

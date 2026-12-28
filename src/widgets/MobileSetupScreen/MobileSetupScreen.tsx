@@ -7,7 +7,6 @@ import {
   StyleSheet,
   Text,
   View,
-  useAnimatedValue,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useGameSetupStatus, useGameStore } from '@/entities/game';
@@ -15,6 +14,7 @@ import { AttemptsInput } from '@/features/AttemptsInput';
 import { NumberSelector } from '@/features/NumberSelector';
 import { OperationSelector } from '@/features/OperationSelector';
 import { useTranslation } from '@/shared/i18n';
+import { useAnimatedValue } from '@/shared/lib/useAnimatedValue';
 import { colors, radii } from '@/shared/styles';
 import { Button } from '@/shared/ui';
 
