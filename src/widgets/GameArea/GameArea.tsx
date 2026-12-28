@@ -1,10 +1,11 @@
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import {
   Animated,
   Pressable,
   StyleSheet,
   Text,
   View,
+  useAnimatedValue,
   useWindowDimensions,
 } from 'react-native';
 import { useShallow } from 'zustand/react/shallow';
@@ -39,7 +40,7 @@ export const GameArea = () => {
     }))
   );
 
-  const scaleAnim = useRef(new Animated.Value(0)).current;
+  const scaleAnim = useAnimatedValue(0);
 
   useEffect(() => {
     if (!showSuccessCheckmark && !showFailureCheckmark) {

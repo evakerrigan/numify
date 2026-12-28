@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { Animated, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Animated, StyleSheet, Text, View, useAnimatedValue } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useShallow } from 'zustand/react/shallow';
@@ -25,7 +25,7 @@ export const HomeScreen = () => {
   const { t } = useTranslation();
   const [isMobileGameActive, setIsMobileGameActive] = useState(false);
 
-  const bgAnim = useRef(new Animated.Value(0)).current;
+  const bgAnim = useAnimatedValue(0);
 
   useEffect(() => {
     if (!isGameStarted) {

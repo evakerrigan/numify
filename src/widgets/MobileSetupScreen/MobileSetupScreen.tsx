@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Animated,
   Image,
@@ -7,6 +7,7 @@ import {
   StyleSheet,
   Text,
   View,
+  useAnimatedValue,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useGameSetupStatus, useGameStore } from '@/entities/game';
@@ -30,7 +31,7 @@ interface BlinkingTextProps {
 }
 
 const BlinkingText = ({ isBlinking, style, children }: BlinkingTextProps) => {
-  const anim = useRef(new Animated.Value(0)).current;
+  const anim = useAnimatedValue(0);
 
   useEffect(() => {
     if (!isBlinking) {

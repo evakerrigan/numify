@@ -1,9 +1,10 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import {
   Animated,
   Pressable,
   StyleSheet,
   Text,
+  useAnimatedValue,
   type PressableProps,
   type StyleProp,
   type TextStyle,
@@ -30,7 +31,7 @@ export const Button = ({
   textStyle,
   ...rest
 }: ButtonProps) => {
-  const pulseAnim = useRef(new Animated.Value(0)).current;
+  const pulseAnim = useAnimatedValue(0);
 
   useEffect(() => {
     if (!isBlinking || disabled) {
