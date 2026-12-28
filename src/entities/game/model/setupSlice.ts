@@ -6,7 +6,7 @@ export const createSetupSlice: GameSliceCreator<SetupSlice> = (set, get) => ({
   rangeMin: null,
   rangeMax: null,
   selectedNumbers: [],
-  attemptsCount: 30,
+  attemptsCount: 10,
 
   setOperation: (op) => {
     set((state) => {
