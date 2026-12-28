@@ -1,13 +1,15 @@
-import { type OperationType, type SelectionMode } from '@/shared/types';
+import {
+  CONCRETE_OPERATIONS,
+  type ConcreteOperationType,
+  type OperationType,
+  type SelectionMode,
+} from '@/shared/types';
 
 const randomInt = (min: number, max: number): number =>
   Math.floor(Math.random() * (max - min + 1)) + min;
 
-/**
- * Generates an arithmetic problem based on the selected operation and mode.
- */
-export const createProblem = (
-  operation: OperationType,
+const createConcreteProblem = (
+  operation: ConcreteOperationType,
   selectionMode: SelectionMode,
   selectedNumbers: number[],
   rangeMin: number,
@@ -96,10 +98,56 @@ export const createProblem = (
 };
 
 /**
+ * Generates an arithmetic problem based on the selected operation and mode.
+ */
+export const createProblem = (
+  operation: OperationType,
+  selectionMode: SelectionMode,
+  selectedNumbers: number[],
+  rangeMin: number,
+  rangeMax: number
+): {
+  firstNumber: number;
+  secondNumber: number;
+  operation: ConcreteOperationType;
+} | null => {
+  if (operation !== 'all') {
+    const problem = createConcreteProblem(
+      operation,
+      selectionMode,
+      selectedNumbers,
+      rangeMin,
+      rangeMax
+    );
+    return problem ? { ...problem, operation } : null;
+  }
+
+  const maxRange = Math.min(1000, Math.max(rangeMin, rangeMax));
+  const canDivide =
+    selectionMode === 'numbers'
+      ? selectedNumbers.some((n) => n > 0)
+      : maxRange >= 1;
+
+  const candidates = canDivide
+    ? CONCRETE_OPERATIONS
+    : CONCRETE_OPERATIONS.filter((op) => op !== 'divide');
+
+  const chosenOperation = candidates[randomInt(0, candidates.length - 1)];
+  const problem = createConcreteProblem(
+    chosenOperation,
+    selectionMode,
+    selectedNumbers,
+    rangeMin,
+    rangeMax
+  );
+  return problem ? { ...problem, operation: chosenOperation } : null;
+};
+
+/**
  * Computes the expected result for an arithmetic problem.
  */
 export const computeExpectedResult = (
-  operation: OperationType,
+  operation: ConcreteOperationType,
   firstNumber: number,
   secondNumber: number
 ): number => {

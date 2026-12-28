@@ -33,8 +33,20 @@ export const OperationSelector = ({
         isMobile ? styles.mobileList : styles.desktopList,
       ]}
     >
-      {OPERATIONS.map((op) => {
-        const label = t.operations[op.id].label;
+      {[
+        ...OPERATIONS.map((op) => ({
+          id: op.id as OperationType,
+          display: op.symbol,
+          label: t.operations[op.id].label,
+          isText: false,
+        })),
+        {
+          id: 'all' as OperationType,
+          display: t.operations.all.label,
+          label: t.operations.all.label,
+          isText: true,
+        },
+      ].map((op) => {
         const isSelected = operation === op.id;
 
         return (
@@ -43,7 +55,7 @@ export const OperationSelector = ({
             disabled={isGameStarted}
             onPress={() => handleSelect(op.id)}
             accessibilityRole="button"
-            accessibilityLabel={label}
+            accessibilityLabel={op.label}
             accessibilityState={{
               selected: isSelected,
               disabled: isGameStarted,
@@ -61,11 +73,12 @@ export const OperationSelector = ({
               style={[
                 styles.symbol,
                 isMobile ? styles.mobileSymbol : styles.desktopSymbol,
+                op.isText && styles.allLabel,
                 isGameStarted && styles.disabledSymbol,
                 isGameStarted && isSelected && styles.disabledSelectedSymbol,
               ]}
             >
-              {op.symbol}
+              {op.display}
             </Text>
           </Pressable>
         );
@@ -130,6 +143,9 @@ const styles = StyleSheet.create({
   },
   mobileSymbol: {
     fontSize: 17,
+  },
+  allLabel: {
+    fontSize: 15,
   },
   disabledSymbol: {
     color: colors.disabledText,

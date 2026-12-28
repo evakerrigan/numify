@@ -6,6 +6,7 @@ export interface Translations {
     subtract: { label: string; numbersPrompt: string; rangePrompt: string };
     multiply: { label: string; numbersPrompt: string; rangePrompt: string };
     divide: { label: string; numbersPrompt: string; rangePrompt: string };
+    all: { label: string; numbersPrompt: string; rangePrompt: string };
   };
   footer: {
     selectOperation: string;
@@ -46,7 +47,7 @@ export interface Translations {
     description: string;
     bullets: [string, string, string];
     guideTitle: string;
-    steps: [string, string, string];
+    steps: string[];
     contactPrefix: string;
   };
   successModal: {
@@ -102,6 +103,11 @@ export const translations: Record<Language, Translations> = {
           'Выберите одно или несколько чисел, деление на которые надо выучить',
         rangePrompt: 'Выберите диапазон чисел для деления',
       },
+      all: {
+        label: 'Все',
+        numbersPrompt: 'Выберите одно или несколько чисел для тренировки',
+        rangePrompt: 'Выберите диапазон чисел для тренировки',
+      },
     },
     footer: {
       selectOperation: 'Выберите операцию',
@@ -148,9 +154,10 @@ export const translations: Record<Language, Translations> = {
       ],
       guideTitle: 'Инструкция:',
       steps: [
-        'Выберите операцию (сложение, вычитание, умножение или деление) и число (или диапазон чисел) для тренировки.',
-        'Введите количество правильных попыток (рекомендую 100).',
-        'Нажмите кнопку "Старт".',
+        'Выберите операцию (сложение, вычитание, умножение или деление).',
+        'Выберите числа или диапазон чисел для тренировки.',
+        'Укажите количество успешных попыток (рекомендую 100).',
+        'Нажмите кнопку «Старт».',
       ],
       contactPrefix: 'tg для связи:',
     },
@@ -267,6 +274,11 @@ export const translations: Record<Language, Translations> = {
         numbersPrompt: 'Select one or more numbers to practice division',
         rangePrompt: 'Select a number range for division',
       },
+      all: {
+        label: 'All',
+        numbersPrompt: 'Select one or more numbers to practice',
+        rangePrompt: 'Select a number range to practice',
+      },
     },
     footer: {
       selectOperation: 'Select an operation',
@@ -313,8 +325,9 @@ export const translations: Record<Language, Translations> = {
       ],
       guideTitle: 'Instructions:',
       steps: [
-        'Select an operation (addition, subtraction, multiplication, or division) and a number (or number range) to practice.',
-        'Enter the number of correct attempts (100 recommended).',
+        'Select an operation (addition, subtraction, multiplication, or division).',
+        'Select numbers or a number range to practice.',
+        'Enter the number of successful attempts (100 recommended).',
         'Press the "Start" button.',
       ],
       contactPrefix: 'Telegram:',

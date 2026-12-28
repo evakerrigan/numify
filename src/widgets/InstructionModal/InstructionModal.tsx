@@ -1,5 +1,4 @@
 import {
-  Image,
   Linking,
   Pressable,
   ScrollView,
@@ -12,12 +11,6 @@ import { useGameStore } from '@/entities/game';
 import { useTranslation } from '@/shared/i18n';
 import { colors, spacing } from '@/shared/styles';
 import { Modal } from '@/shared/ui';
-
-const STEP_IMAGES = [
-  require('../../../assets/images/1.png'),
-  require('../../../assets/images/2.png'),
-  require('../../../assets/images/3.png'),
-];
 
 export const InstructionModal = () => {
   const { isInstructionModalOpen, closeInstructionModal } = useGameStore(
@@ -54,11 +47,6 @@ export const InstructionModal = () => {
               <Text style={styles.stepText}>
                 {index + 1}. {step}
               </Text>
-              <Image
-                source={STEP_IMAGES[index]}
-                style={styles.image}
-                resizeMode="contain"
-              />
             </View>
           ))}
         </View>
@@ -103,22 +91,16 @@ const styles = StyleSheet.create({
     lineHeight: 22,
   },
   stepsList: {
-    gap: spacing.lg,
+    gap: spacing.sm,
     marginBottom: spacing.md,
   },
   stepItem: {
-    gap: 10,
+    gap: 4,
   },
   stepText: {
     color: colors.primary,
     fontSize: 15,
     lineHeight: 22,
-  },
-  image: {
-    width: '100%',
-    height: 140,
-    borderWidth: 1,
-    borderColor: colors.primary,
   },
   about: {
     flexDirection: 'row',

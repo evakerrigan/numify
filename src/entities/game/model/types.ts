@@ -1,5 +1,9 @@
 import { type StateCreator } from 'zustand';
-import { type OperationType, type SelectionMode } from '@/shared/types';
+import {
+  type ConcreteOperationType,
+  type OperationType,
+  type SelectionMode,
+} from '@/shared/types';
 
 export interface SetupSlice {
   operation: OperationType | null;
@@ -22,6 +26,7 @@ export interface SetupSlice {
 
 export interface SessionSlice {
   isGameStarted: boolean;
+  currentOperation: ConcreteOperationType | null;
   count: number;
   badCount: number;
   goodCount: number;

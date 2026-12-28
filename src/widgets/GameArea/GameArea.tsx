@@ -20,6 +20,7 @@ export const GameArea = () => {
 
   const {
     operation,
+    currentOperation,
     firstNumber,
     secondNumber,
     answer,
@@ -30,6 +31,7 @@ export const GameArea = () => {
   } = useGameStore(
     useShallow((s) => ({
       operation: s.operation,
+      currentOperation: s.currentOperation,
       firstNumber: s.firstNumber,
       secondNumber: s.secondNumber,
       answer: s.answer,
@@ -70,7 +72,11 @@ export const GameArea = () => {
           </View>
 
           <Text style={styles.operator}>
-            {operation ? OPERATION_MAP[operation].symbol : ''}
+            {currentOperation
+              ? OPERATION_MAP[currentOperation].symbol
+              : operation && operation !== 'all'
+                ? OPERATION_MAP[operation].symbol
+                : ''}
           </Text>
 
           <View style={styles.numberCard}>

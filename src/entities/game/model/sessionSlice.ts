@@ -25,6 +25,7 @@ export const createSessionSlice: GameSliceCreator<SessionSlice> = (
   get
 ) => ({
   isGameStarted: false,
+  currentOperation: null,
   count: 0,
   badCount: 0,
   goodCount: 0,
@@ -67,6 +68,7 @@ export const createSessionSlice: GameSliceCreator<SessionSlice> = (
     if (!problem) return;
 
     set({
+      currentOperation: state.isGameStarted ? problem.operation : null,
       firstNumber: state.isGameStarted ? problem.firstNumber : null,
       secondNumber: state.isGameStarted ? problem.secondNumber : null,
       answer: '',
@@ -113,6 +115,7 @@ export const createSessionSlice: GameSliceCreator<SessionSlice> = (
 
     set({
       isGameStarted: true,
+      currentOperation: problem.operation,
       isRedBackground: false,
       message: '',
       firstNumber: problem.firstNumber,
@@ -130,19 +133,24 @@ export const createSessionSlice: GameSliceCreator<SessionSlice> = (
     if (feedbackTimerId !== null) return;
 
     const state = get();
-    const { firstNumber, secondNumber, answer, operation } = state;
+    const { firstNumber, secondNumber, answer, currentOperation, operation } =
+      state;
     const { gameMessages } = getTranslations(
       useLanguageStore.getState().language
     );
 
-    if (firstNumber === null || secondNumber === null || !operation) return;
+    const activeOperation =
+      currentOperation ?? (operation !== 'all' ? operation : null);
+
+    if (firstNumber === null || secondNumber === null || !activeOperation)
+      return;
 
     const expectedResult = computeExpectedResult(
-      operation,
+      activeOperation,
       firstNumber,
       secondNumber
     );
-    const opSymbol = OPERATION_MAP[operation].symbol;
+    const opSymbol = OPERATION_MAP[activeOperation].symbol;
     const userAnswer = parseInt(answer, 10);
 
     if (isNaN(userAnswer)) {
@@ -211,6 +219,7 @@ export const createSessionSlice: GameSliceCreator<SessionSlice> = (
     clearFeedbackTimer();
     set({
       isGameStarted: false,
+      currentOperation: null,
       isRedBackground: false,
       count: 0,
       badCount: 0,
