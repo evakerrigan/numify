@@ -30,11 +30,13 @@ export const Modal = ({
       animationType="fade"
       onRequestClose={onClose}
     >
-      <Pressable style={styles.backdrop} onPress={onClose}>
+      <View style={styles.backdrop}>
         <Pressable
-          style={[styles.content, contentStyle]}
-          onPress={(e) => e.stopPropagation()}
-        >
+          style={[StyleSheet.absoluteFill, styles.backdropPressArea]}
+          onPress={onClose}
+          accessibilityLabel="Close modal"
+        />
+        <View style={[styles.content, contentStyle]}>
           <View style={styles.header}>
             <Pressable
               onPress={onClose}
@@ -50,8 +52,8 @@ export const Modal = ({
             </Pressable>
           </View>
           {children}
-        </Pressable>
-      </Pressable>
+        </View>
+      </View>
     </RNModal>
   );
 };
@@ -59,10 +61,12 @@ export const Modal = ({
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: colors.overlay,
     justifyContent: 'center',
     alignItems: 'center',
     padding: spacing.lg,
+  },
+  backdropPressArea: {
+    backgroundColor: colors.overlay,
   },
   content: {
     width: '90%',
