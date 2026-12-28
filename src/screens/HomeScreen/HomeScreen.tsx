@@ -27,11 +27,7 @@ export const HomeScreen = () => {
 
   const bgAnim = useAnimatedValue(0);
 
-  useEffect(() => {
-    if (!isGameStarted) {
-      setIsMobileGameActive(false);
-    }
-  }, [isGameStarted]);
+  const showMobileGame = isGameStarted && isMobileGameActive;
 
   useEffect(() => {
     Animated.timing(bgAnim, {
@@ -52,9 +48,9 @@ export const HomeScreen = () => {
 
   return (
     <Animated.View style={[styles.app, { backgroundColor }]}>
-      <StatusBar style={isMobileGameActive && !isRedBackground ? 'light' : 'light'} />
+      <StatusBar style={showMobileGame && !isRedBackground ? 'light' : 'light'} />
 
-      {!isMobileGameActive ? (
+      {!showMobileGame ? (
         <MobileSetupScreen onGameStart={handleMobileGameStart} />
       ) : (
         <View style={styles.mainGameScreen}>
@@ -64,7 +60,7 @@ export const HomeScreen = () => {
         </View>
       )}
 
-      {!isMobileGameActive && (
+      {!showMobileGame && (
         <View style={[styles.brand, { top: insets.top + 10 }]}>
           <Text style={styles.brandName}>Numify</Text>
           <Text style={styles.brandSubtitle}>{t.header.brandSubtitle}</Text>

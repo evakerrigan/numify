@@ -51,7 +51,7 @@ export interface Translations {
   };
   successModal: {
     gifAlt: string;
-    congratulations: Array<{ title: string; message: string }>;
+    congratulations: { title: string; message: string }[];
   };
   notFound: {
     subtitle: string;
