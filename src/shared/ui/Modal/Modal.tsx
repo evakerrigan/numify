@@ -27,6 +27,8 @@ export const Modal = ({
     <RNModal
       visible={isOpen}
       transparent
+      statusBarTranslucent
+      navigationBarTranslucent
       animationType="fade"
       onRequestClose={onClose}
     >
