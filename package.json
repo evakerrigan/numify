@@ -32,5 +32,12 @@
     "web": "expo start --web",
     "lint": "expo lint"
   },
+  "expo": {
+    "install": {
+      "exclude": [
+        "react"
+      ]
+    }
+  },
   "private": true
 }
