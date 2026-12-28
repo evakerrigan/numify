@@ -48,7 +48,6 @@ export interface Translations {
     bullets: [string, string, string];
     guideTitle: string;
     steps: string[];
-    contactPrefix: string;
   };
   successModal: {
     gifAlt: string;
@@ -159,7 +158,6 @@ export const translations: Record<Language, Translations> = {
         'Укажите количество успешных попыток (рекомендую 100).',
         'Нажмите кнопку «Старт».',
       ],
-      contactPrefix: 'tg для связи:',
     },
     successModal: {
       gifAlt: 'Поздравительная гифка',
@@ -330,7 +328,6 @@ export const translations: Record<Language, Translations> = {
         'Enter the number of successful attempts (100 recommended).',
         'Press the "Start" button.',
       ],
-      contactPrefix: 'Telegram:',
     },
     successModal: {
       gifAlt: 'Congratulation GIF',

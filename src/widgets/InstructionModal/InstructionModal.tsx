@@ -1,11 +1,4 @@
-import {
-  Linking,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useShallow } from 'zustand/react/shallow';
 import { useGameStore } from '@/entities/game';
 import { useTranslation } from '@/shared/i18n';
@@ -20,10 +13,6 @@ export const InstructionModal = () => {
     }))
   );
   const { t } = useTranslation();
-
-  const handleOpenTelegram = () => {
-    void Linking.openURL('https://t.me/EvaKerrigan');
-  };
 
   return (
     <Modal isOpen={isInstructionModalOpen} onClose={closeInstructionModal}>
@@ -49,13 +38,6 @@ export const InstructionModal = () => {
               </Text>
             </View>
           ))}
-        </View>
-
-        <View style={styles.about}>
-          <Text style={styles.aboutText}>{t.instruction.contactPrefix} </Text>
-          <Pressable onPress={handleOpenTelegram}>
-            <Text style={styles.link}>EvaKerrigan</Text>
-          </Pressable>
         </View>
       </ScrollView>
     </Modal>
@@ -101,21 +83,5 @@ const styles = StyleSheet.create({
     color: colors.primary,
     fontSize: 15,
     lineHeight: 22,
-  },
-  about: {
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
-    alignItems: 'center',
-    paddingTop: spacing.lg,
-    paddingBottom: 10,
-  },
-  aboutText: {
-    color: colors.primary,
-    fontSize: 14,
-  },
-  link: {
-    color: colors.textLight,
-    fontSize: 14,
-    textDecorationLine: 'underline',
   },
 });
